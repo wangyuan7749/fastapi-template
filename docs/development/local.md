@@ -54,12 +54,12 @@ This API has **Unit** and **Integration** tests using
     following required settings:
 
     - `SECRET_KEY` - Must be at least 32 characters long
-    - `DB_USER` - Your PostgreSQL database username
-    - `DB_PASSWORD` - Your PostgreSQL database password
+    - `DB_USER` - Your MySQL database username
+    - `DB_PASSWORD` - Your MySQL database password
     - `DB_ADDRESS` - Database host (usually `localhost`)
-    - `DB_PORT` - Database port (usually `5432`)
+    - `DB_PORT` - Database port (usually `3306`)
     - `DB_NAME` - Your production database name
-    - `TEST_DB_NAME` - Your test database name (defaults to `api-template-test`,
+    - `TEST_DB_NAME` - Your test database name (defaults to `api_template_test`,
       **recommended to set explicitly**)
 
     Tests will use the same database credentials (DB_USER/DB_PASSWORD) but
@@ -72,7 +72,7 @@ This API has **Unit** and **Integration** tests using
     instructions.
 
     Tests run on GitHub Actions use environment variables set in the CI workflow
-    and a hosted PostgreSQL test database.
+    and a MySQL service container.
 
 To run these from within the virtual environment use the `pytest` command:
 

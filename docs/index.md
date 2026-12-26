@@ -39,7 +39,7 @@ following advantages to starting your own from scratch :
 
 - Baked-in User database and management. Routes are provided to add/edit/delete
   or ban (and unban) Users.
-- Postgresql Integration, using SQLAlchemy ORM, no need for raw SQL queries
+- MySQL Integration, using SQLAlchemy ORM, no need for raw SQL queries
   (unless you want to!). All database usage is Asynchronous.
   [Alembic](https://github.com/sqlalchemy/alembic){:target="\_blank"} is used to
   control database migrations.

@@ -6,13 +6,14 @@ Get the FastAPI Template running locally in just a few minutes.
 
 - Python 3.10 or higher
 - [uv](https://docs.astral.sh/uv/) package manager (recommended)
-- PostgreSQL 17+ running locally
+- MySQL 8.0+ running locally
 
-!!! tip "Don't have PostgreSQL?"
-    You can use Docker to run PostgreSQL quickly:
+!!! tip "Don't have MySQL?"
+    You can use Docker to run MySQL quickly:
     ```bash
-    docker run --name fastapi-postgres -e POSTGRES_PASSWORD=postgres \
-      -p 5432:5432 -d postgres:18
+    docker run --name fastapi-mysql -e MYSQL_ROOT_PASSWORD=root \
+      -e MYSQL_DATABASE=api_template \
+      -p 3306:3306 -d mysql:8.4
     ```
 
 ## 1. Clone and Setup (1 minute)
@@ -50,19 +51,19 @@ cp .env.example .env
 
 # Edit .env and set these required variables:
 # - SECRET_KEY (generate with: openssl rand -hex 32)
-# - DB_USER (your PostgreSQL username, default: postgres)
-# - DB_PASSWORD (your PostgreSQL password)
+# - DB_USER (your MySQL username, default: root)
+# - DB_PASSWORD (your MySQL password)
 # - DB_ADDRESS (default: localhost)
-# - DB_PORT (default: 5432)
-# - DB_NAME (default: fastapi_template)
+# - DB_PORT (default: 3306)
+# - DB_NAME (default: api_template)
 ```
 
 Minimum required `.env` configuration:
 ```bash
 SECRET_KEY=your-secret-key-here-use-openssl-rand-hex-32
-DB_USER=postgres
-DB_PASSWORD=postgres
-DB_NAME=fastapi_template
+DB_USER=api_template
+DB_PASSWORD=your-mysql-password
+DB_NAME=api_template
 ```
 
 ## 3. Database Setup (30 seconds)
@@ -269,22 +270,22 @@ This is useful for:
 
 If you see database connection errors:
 
-1. Check PostgreSQL is running:
+1. Check MySQL is running:
    ```bash
    # On Linux/Mac
-   sudo systemctl status postgresql
+   sudo systemctl status mysql
 
    # Using Docker
-   docker ps | grep postgres
+   docker ps | grep mysql
    ```
 
-2. Verify your `.env` database settings match your PostgreSQL configuration
+2. Verify your `.env` database settings match your MySQL configuration
 
 3. Ensure the database exists:
    ```bash
-   # Connect to PostgreSQL and create database if needed
-   psql -U postgres
-   CREATE DATABASE fastapi_template;
+   # Connect to MySQL and create database if needed
+   mysql -u root -p
+   CREATE DATABASE api_template;
    ```
 
 ### Port Already in Use

@@ -115,7 +115,7 @@ Proper database migration management is crucial for production deployments.
 
 1. **Create the database** on your production server:
    ```bash
-   psql -U postgres
+   mysql -u root -p
    CREATE DATABASE your_production_db;
    ```
 
@@ -139,7 +139,7 @@ When deploying code changes that include new migrations:
 
 1. **Backup your database first** (critical!):
    ```bash
-   pg_dump -U postgres your_production_db > backup_$(date +%Y%m%d_%H%M%S).sql
+   mysqldump -u root -p your_production_db > backup_$(date +%Y%m%d_%H%M%S).sql
    ```
 
 2. **Test migrations locally** on a copy of production data if possible
@@ -167,7 +167,7 @@ If a migration fails or causes issues:
 
 1. **Restore from backup**:
    ```bash
-   psql -U postgres your_production_db < backup_YYYYMMDD_HHMMSS.sql
+   mysql -u root -p your_production_db < backup_YYYYMMDD_HHMMSS.sql
    ```
 
 2. **Revert to previous code version**:
@@ -193,12 +193,12 @@ These platforms offer straightforward FastAPI deployment with managed infrastruc
 
 - **[Railway](https://railway.app/)** - Simple deploys from GitHub, generous free tier, automatic HTTPS
 - **[Fly.io](https://fly.io/)** - Edge deployment, global distribution, Dockerfile-based
-- **[Render](https://render.com/)** - Auto-deploy from Git, managed PostgreSQL, free tier available
+- **[Render](https://render.com/)** - Auto-deploy from Git, managed MySQL, free tier available
 - **[DigitalOcean App Platform](https://www.digitalocean.com/products/app-platform)** - Managed platform with databases and scaling
 - **[Heroku](https://www.heroku.com/)** - Classic PaaS, easy deployment, many add-ons available
 - **[Vercel](https://vercel.com/)** - Serverless deployment, edge functions (requires ASGI adapter)
 
-All support PostgreSQL databases and environment variables. Refer to their documentation for FastAPI-specific deployment instructions.
+All support MySQL databases and environment variables. Refer to their documentation for FastAPI-specific deployment instructions.
 
 ## Self-Hosted Deployment
 

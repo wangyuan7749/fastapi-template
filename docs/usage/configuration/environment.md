@@ -38,7 +38,7 @@ obtain them.
 
 !!! info
     The Database (and test database if you are running the tests) and User must
-    already exist in your Postgres system!
+    already exist in your MySQL system!
 
     **Note that if you are using the [Docker](../../development/docker.md) container,
     this is done automatically.**
@@ -124,7 +124,7 @@ incorrect, the API will clear all routes and only display an error.
 DB_USER=dbuser
 DB_PASSWORD=my_secret_passw0rd
 DB_ADDRESS=localhost
-DB_PORT=5432
+DB_PORT=3306
 DB_NAME=my_database_name
 ```
 

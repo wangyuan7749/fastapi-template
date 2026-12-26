@@ -92,7 +92,7 @@ following advantages to starting your own from scratch :
 
 - Baked-in User database and management. Routes are provided to
   add/edit/delete/search or ban (and unban) Users.
-- Postgresql Integration, using SQLAlchemy ORM, no need for raw SQL queries
+- MySQL Integration, using SQLAlchemy ORM, no need for raw SQL queries
   (unless you want to!). All database usage is Asynchronous. [Alembic][alembic]
   is used to control database migrations.
 - Register and Login routes provided, both of which return a JWT token to be
@@ -283,9 +283,9 @@ See the [TODO.md](TODO.md) file for plans and known issues.
 This project has a test suite for Integration and Unit tests. We use
 [pytest][pytest] for this.
 
-Currently you need a Postgresql database running for this to work, however
-SQLite support is planned to be re-added. You can easily set up a Postgresql
-database using Docker.
+Currently you need a MySQL database running for this to work, however SQLite
+support is planned to be re-added. You can easily set up a MySQL database using
+Docker.
 
 Before running the tests, you need to create a dedicated test database, in is
 assumed that the server, username and password are the same as for the main
@@ -295,7 +295,7 @@ Edit the setting in `.env` to point to the test database:
 
 ```ini
 # Database name to use for testing. This must already exist.
-TEST_DB_NAME=api-template-test
+TEST_DB_NAME=api_template_test
 ```
 
 You can then migrate this empty database by running:

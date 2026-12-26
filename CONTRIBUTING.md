@@ -217,12 +217,12 @@ block the PR from being merged**, as will any major drop in test coverage.
 file configured with the following required settings:
 
 - `SECRET_KEY` - Must be at least 32 characters long
-- `DB_USER` - Your PostgreSQL database username
-- `DB_PASSWORD` - Your PostgreSQL database password
+- `DB_USER` - Your MySQL database username
+- `DB_PASSWORD` - Your MySQL database password
 - `DB_ADDRESS` - Database host (usually `localhost`)
-- `DB_PORT` - Database port (usually `5432`)
+- `DB_PORT` - Database port (usually `3306`)
 - `DB_NAME` - Your production database name
-- `TEST_DB_NAME` - Your test database name (defaults to `api-template-test`,
+- `TEST_DB_NAME` - Your test database name (defaults to `api_template_test`,
   **recommended to set explicitly**)
 
 Tests will use the same database credentials (DB_USER/DB_PASSWORD) but connect
@@ -234,7 +234,7 @@ section in the documentation for full setup instructions, or copy `.env.example`
 to `.env` and update the values.
 
 Tests require these credentials to pass validation checks and connect to your
-local PostgreSQL database. **Tests will fail without a properly configured
+local MySQL database. **Tests will fail without a properly configured
 `.env` file.**
 
 ### Running Tests

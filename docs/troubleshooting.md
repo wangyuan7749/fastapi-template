@@ -8,32 +8,32 @@ Common issues and their solutions when working with the FastAPI Template.
 
 **Error:**
 ```
-sqlalchemy.exc.OperationalError: (psycopg2.OperationalError) could not connect to server: Connection refused
+sqlalchemy.exc.OperationalError: (pymysql.err.OperationalError) (2003, "Can't connect to MySQL server on 'localhost'")
 ```
 
 **Solutions:**
 
-1. **Check PostgreSQL is running:**
+1. **Check MySQL is running:**
    ```bash
    # Linux/Mac
-   sudo systemctl status postgresql
+   sudo systemctl status mysql
 
    # Using Docker
-   docker ps | grep postgres
+   docker ps | grep mysql
    ```
 
 2. **Verify database exists:**
    ```bash
-   psql -U postgres -l
+   mysql -u root -p -e "SHOW DATABASES;"
    # If missing, create it:
-   psql -U postgres
-   CREATE DATABASE fastapi_template;
+   mysql -u root -p
+   CREATE DATABASE api_template;
    ```
 
 3. **Check `.env` settings match your database:**
-   - `DB_USER`, `DB_PASSWORD` must match PostgreSQL credentials
+   - `DB_USER`, `DB_PASSWORD` must match MySQL credentials
    - `DB_ADDRESS` should be `localhost` for local dev
-   - `DB_PORT` should be `5432` (default PostgreSQL port)
+   - `DB_PORT` should be `3306` (default MySQL port)
 
 ### Migration Errors
 
@@ -238,8 +238,8 @@ Restart the application.
 
 1. **Ensure test database exists:**
    ```bash
-   psql -U postgres
-   CREATE DATABASE fastapi_template_tests;
+   mysql -u root -p
+   CREATE DATABASE api_template_test;
    ```
 
 2. **Check `TEST_DB_NAME` in `.env`** matches test database

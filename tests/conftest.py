@@ -12,6 +12,8 @@ import pytest_asyncio
 from fastapi_cache import FastAPICache
 from fastapi_cache.backends.inmemory import InMemoryBackend
 from httpx import ASGITransport, AsyncClient
+from sqlalchemy import text
+from sqlalchemy.engine import make_url
 from sqlalchemy.ext.asyncio import (
     AsyncConnection,
     AsyncEngine,
@@ -43,9 +45,26 @@ def pytest_unconfigure(config: pytest.Config) -> None:
         coverage_file.unlink(missing_ok=True)
 
 
-def _is_xdist_worker(config: pytest.Config) -> bool:
-    """Return whether this process is an xdist worker."""
-    return hasattr(config, "workerinput")
+def _test_database_name() -> str:
+    """Return the test database name for the current xdist worker.
+
+    The master (non-xdist) run shares the base test database, while each
+    xdist worker (gw0, gw1, ...) gets its own database to avoid racing
+    on the same data in parallel runs.
+    """
+    url = make_url(get_database_url(use_test_db=True))
+    worker_id = os.environ.get("PYTEST_XDIST_WORKER")
+    if not worker_id:
+        return str(url.database)
+    return f"{url.database}_{worker_id}"
+
+
+def _test_database_url() -> str:
+    """Return the full URL of the current worker's test database."""
+    url = make_url(get_database_url(use_test_db=True))
+    return url.set(database=_test_database_name()).render_as_string(
+        hide_password=False
+    )
 
 
 @pytest.hookimpl(tryfirst=True)
@@ -54,27 +73,41 @@ def pytest_configure(config: pytest.Config) -> None:
     os.system("cls" if os.name == "nt" else "clear")  # noqa: S605
 
 
+async def _ensure_test_database() -> None:
+    """Create the current worker's test database if it is missing."""
+    url = make_url(get_database_url(use_test_db=True)).set(database=None)
+    engine = create_async_engine(
+        url.render_as_string(hide_password=False),
+        echo=False,
+        poolclass=NullPool,
+    )
+    try:
+        async with engine.begin() as conn:
+            await conn.execute(
+                text(f"CREATE DATABASE IF NOT EXISTS `{_test_database_name()}`")
+            )
+    finally:
+        await engine.dispose()
+
+
 async def _create_test_schema() -> None:
-    """Create the test database schema."""
+    """Create the current worker's test database schema if missing.
+
+    create_all is idempotent: existing tables are skipped without emitting
+    DDL. Test isolation relies on per-test transaction rollback, so the
+    schema does not need to be reset on every run.
+    """
+    await _ensure_test_database()
     engine = create_test_engine()
     async with engine.begin() as conn:
-        await conn.run_sync(Base.metadata.drop_all)
         await conn.run_sync(Base.metadata.create_all)
     await engine.dispose()
 
 
-async def _drop_test_schema() -> None:
-    """Drop the test database schema."""
-    engine = create_test_engine()
-    async with engine.begin() as conn:
-        await conn.run_sync(Base.metadata.drop_all)
-    await engine.dispose()
-
-
 def create_test_engine() -> AsyncEngine:
-    """Create an async engine for the test database."""
+    """Create an async engine for the current worker's test database."""
     return create_async_engine(
-        get_database_url(use_test_db=True),
+        _test_database_url(),
         echo=False,
         poolclass=NullPool,
     )
@@ -82,18 +115,7 @@ def create_test_engine() -> AsyncEngine:
 
 def pytest_sessionstart(session: pytest.Session) -> None:
     """Create the test schema before tests run."""
-    if _is_xdist_worker(session.config):
-        return
-
     asyncio.run(_create_test_schema())
-
-
-def pytest_sessionfinish(session: pytest.Session, exitstatus: int) -> None:
-    """Drop the test schema after tests finish."""
-    if _is_xdist_worker(session.config):
-        return
-
-    asyncio.run(_drop_test_schema())
 
 
 # Initialize cache backend if needed and clear before each test

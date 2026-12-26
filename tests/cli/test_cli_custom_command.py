@@ -311,6 +311,10 @@ authors = [{name='Old Author',email='oldauthor@example.com'}]""",
     @pytest.mark.skipif(
         is_running_in_docker(), reason="This test fails under docker"
     )
+    @pytest.mark.skipif(
+        sys.platform == "win32",
+        reason="pyfakefs read-only emulation is unreliable on Windows",
+    )
     def test_full_metadata_command_cant_write_metadata(
         self, runner, fs_setup
     ) -> None:
@@ -325,6 +329,10 @@ authors = [{name='Old Author',email='oldauthor@example.com'}]""",
 
     @pytest.mark.skipif(
         is_running_in_docker(), reason="This test fails under docker"
+    )
+    @pytest.mark.skipif(
+        sys.platform == "win32",
+        reason="pyfakefs read-only emulation is unreliable on Windows",
     )
     def test_metadata_command_cant_write_toml(self, runner, fs_setup) -> None:
         """Test the metadata command fails if pyproject.toml is not writable."""

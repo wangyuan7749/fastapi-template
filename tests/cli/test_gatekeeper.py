@@ -5,6 +5,7 @@ changes in the API stucture, datrabase and more since version 0.4.0
 """
 
 import subprocess
+import sys
 
 from app.main import BLIND_USER_ERROR
 
@@ -20,7 +21,7 @@ class TestCLI:
         """
         monkeypatch.setenv("I_READ_THE_DAMN_DOCS", "False")
 
-        command = ["uvicorn", "app.main:app"]
+        command = [sys.executable, "-m", "uvicorn", "app.main:app"]
         result = subprocess.run(  # noqa: S603
             command,
             capture_output=True,

@@ -223,7 +223,7 @@ class TestDatabase:
             db_user="test_user",
             db_password=SecretStr("p@ss:word/with#chars"),
             db_address="test_host",
-            db_port="5432",
+            db_port="3306",
             db_name="test_db",
             test_db_name="test_db_test",
         )
@@ -231,15 +231,15 @@ class TestDatabase:
         # Test normal database URL
         url = db.get_database_url()
         assert url == (
-            "postgresql+asyncpg://test_user:p%40ss%3Aword%2Fwith%23chars"
-            "@test_host:5432/test_db"
+            "mysql+aiomysql://test_user:p%40ss%3Aword%2Fwith%23chars"
+            "@test_host:3306/test_db"
         )
 
         # Test test database URL
         url = db.get_database_url(use_test_db=True)
         assert url == (
-            "postgresql+asyncpg://test_user:p%40ss%3Aword%2Fwith%23chars"
-            "@test_host:5432/test_db_test"
+            "mysql+aiomysql://test_user:p%40ss%3Aword%2Fwith%23chars"
+            "@test_host:3306/test_db_test"
         )
 
     def test_get_database_url_encodes_password(
@@ -252,7 +252,7 @@ class TestDatabase:
             db_user="test_user",
             db_password=SecretStr("p@ss:w0rd/#%"),
             db_address="test_host",
-            db_port="5432",
+            db_port="3306",
             db_name="test_db",
             test_db_name="test_db_test",
         )
@@ -260,8 +260,8 @@ class TestDatabase:
         url = db.get_database_url()
 
         assert url == (
-            "postgresql+asyncpg://test_user:p%40ss%3Aw0rd%2F%23%25"
-            "@test_host:5432/test_db"
+            "mysql+aiomysql://test_user:p%40ss%3Aw0rd%2F%23%25"
+            "@test_host:3306/test_db"
         )
 
     def test_get_database_url_github_actions(self, mocker) -> None:
@@ -269,16 +269,14 @@ class TestDatabase:
         mocker.patch.dict(os.environ, {"GITHUB_ACTIONS": "true"})
         url = db.get_database_url()
         assert url == (
-            "postgresql+asyncpg://postgres:postgres"
-            "@localhost:5432/fastapi-template-test"
+            "mysql+aiomysql://root:root@127.0.0.1:3306/fastapi-template-test"
         )
 
     def test_create_session_maker(self, mocker) -> None:
         """Test create_session_maker function returns a valid session maker."""
         mock_get_url = mocker.patch("app.database.db.get_database_url")
         mock_get_url.return_value = (
-            "postgresql+asyncpg://test_user:test_password"
-            "@test_host:5432/test_db"
+            "mysql+aiomysql://test_user:test_password@test_host:3306/test_db"
         )
 
         # Test normal session maker
@@ -289,8 +287,8 @@ class TestDatabase:
 
         # Test test session maker
         mock_get_url.return_value = (
-            "postgresql+asyncpg://test_user:test_password"
-            "@test_host:5432/test_db_test"
+            "mysql+aiomysql://test_user:test_password"
+            "@test_host:3306/test_db_test"
         )
         session_maker = db.create_session_maker(use_test_db=True)
         assert session_maker is not None

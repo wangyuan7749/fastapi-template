@@ -231,3 +231,6 @@ NOTES.md
 .agents/
 .codegraph/
 plans
+
+# pytest sandbox temp dir
+.pytest_tmp/

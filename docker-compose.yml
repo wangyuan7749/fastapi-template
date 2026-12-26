@@ -12,7 +12,7 @@ services:
     env_file:
       - .env
     environment:
-      - DB_ADDRESS=postgres
+      - DB_ADDRESS=db
     ports:
       - 8001:8001
     networks:
@@ -22,23 +22,27 @@ services:
         condition: service_healthy
 
   db:
-    image: postgres:18.1-bookworm
-    hostname: postgres
+    image: mysql:8.4
+    hostname: db
     environment:
-      POSTGRES_USER: ${DB_USER}
-      POSTGRES_PASSWORD: ${DB_PASSWORD}
-      POSTGRES_DB: ${DB_NAME}
-      POSTGRES_TEST_DB: ${TEST_DB_NAME}
-      PGDATA: /var/lib/postgresql/18/docker
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: ${DB_NAME}
+      MYSQL_USER: ${DB_USER}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      TEST_DB_NAME: ${TEST_DB_NAME}
     volumes:
-      - api-db-data:/var/lib/postgresql/18/data
+      - api-db-data:/var/lib/mysql
       - ./docker_support/create-test-db.sh:/docker-entrypoint-initdb.d/create-test-db.sh
     ports:
-      - 5433:${DB_PORT}
+      - 3307:3306
     networks:
       - api-network
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
+      test:
+        [
+          "CMD-SHELL",
+          "mysqladmin ping -h 127.0.0.1 -u$$MYSQL_USER -p$$MYSQL_PASSWORD",
+        ]
       interval: 2s
       timeout: 3s
       retries: 40

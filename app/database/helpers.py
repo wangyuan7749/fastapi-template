@@ -5,7 +5,7 @@ from typing import Any
 from uuid import UUID
 
 from passlib.context import CryptContext
-from sqlalchemy import insert, select, text, update
+from sqlalchemy import select, text
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -105,21 +105,26 @@ async def get_all_users_(session: AsyncSession) -> Sequence[User]:
 async def add_new_user_(
     user_data: dict[str, Any], session: AsyncSession
 ) -> User | None:
-    """Add a new user to the database."""
-    result = await session.execute(
-        insert(User).values(user_data).returning(User)
-    )
-    return result.scalar_one()
+    """Add a new user to the database.
+
+    Uses ORM flush instead of ``INSERT ... RETURNING`` so it works on MySQL,
+    which has no ``RETURNING`` clause.
+    """
+    user = User(**user_data)
+    session.add(user)
+    await session.flush()
+    # Reload server-generated columns (e.g. the default role) that
+    # ``INSERT ... RETURNING`` would have provided on PostgreSQL.
+    await session.refresh(user)
+    return user
 
 
 async def add_new_api_key_(
     api_key_data: dict[str, Any], session: AsyncSession
 ) -> ApiKey | None:
-    """Add a new API key to the database."""
-    result = await session.execute(
-        insert(ApiKey).values(api_key_data).returning(ApiKey)
-    )
-    api_key = result.scalar_one()
+    """Add a new API key to the database (portable, no ``RETURNING``)."""
+    api_key = ApiKey(**api_key_data)
+    session.add(api_key)
     await session.flush()
     return api_key
 
@@ -129,16 +134,13 @@ async def update_api_key_(
     update_data: dict[str, Any],
     session: AsyncSession,
 ) -> ApiKey | None:
-    """Update an API key in the database."""
-    result = await session.execute(
-        update(ApiKey)
-        .where(ApiKey.id == key_id)
-        .values(update_data)
-        .returning(ApiKey)
-    )
-    api_key = result.scalar_one_or_none()
-    if api_key:
-        await session.flush()
+    """Update an API key in the database (portable, no ``RETURNING``)."""
+    api_key = await session.get(ApiKey, key_id)
+    if api_key is None:
+        return None
+    for field, value in update_data.items():
+        setattr(api_key, field, value)
+    await session.flush()
     return api_key
 
 

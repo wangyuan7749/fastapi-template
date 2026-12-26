@@ -23,16 +23,13 @@ def get_database_url(*, use_test_db: bool = False) -> str:
         use_test_db: Whether to use the test database name
     """
     if os.getenv("GITHUB_ACTIONS"):
-        return (
-            "postgresql+asyncpg://postgres:postgres"
-            "@localhost:5432/fastapi-template-test"
-        )
+        return "mysql+aiomysql://root:root@127.0.0.1:3306/fastapi-template-test"
 
     settings = get_settings()
     db_name = settings.test_db_name if use_test_db else settings.db_name
 
     return (
-        "postgresql+asyncpg://"
+        "mysql+aiomysql://"
         f"{settings.db_user}:"
         f"{quote(unwrap_secret(settings.db_password), safe='')}@"
         f"{settings.db_address}:{settings.db_port}/"

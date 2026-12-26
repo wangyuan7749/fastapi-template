@@ -3,8 +3,8 @@
 import asyncio
 
 import typer
-from asyncpg.exceptions import InvalidCatalogNameError, InvalidPasswordError
 from rich import print as rprint
+from sqlalchemy.exc import OperationalError
 from sqlalchemy.ext.asyncio import create_async_engine
 
 from app.database.db import Base, get_database_url
@@ -30,11 +30,7 @@ def setup() -> None:
         rprint("Migrating the test database ... ", end="")
         asyncio.run(prepare_database())
         rprint("Done!")
-    except (
-        InvalidCatalogNameError,
-        ConnectionRefusedError,
-        InvalidPasswordError,
-    ) as exc:
+    except (OperationalError, ConnectionRefusedError) as exc:
         rprint(f"\n[red]  -> Error: {exc}")
         rprint("Failed to migrate the test database.")
         raise typer.Exit(1) from exc

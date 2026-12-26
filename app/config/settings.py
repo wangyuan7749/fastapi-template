@@ -68,23 +68,21 @@ class Settings(BaseSettings):
 
     cors_origins: str = "*"
 
-    # Setup the Postgresql database.
+    # Setup the MySQL database.
     # IMPORTANT: Set DB_USER and DB_PASSWORD in your .env file!
     db_user: str = "CHANGE_ME_IN_ENV_FILE"
     db_password: SecretStr = SecretStr("CHANGE_ME_IN_ENV_FILE")
     db_address: str = "localhost"
-    db_port: str = "5432"
-    db_name: str = "api-template"
+    db_port: str = "3306"
+    db_name: str = "api_template"
 
-    test_with_postgres: bool = False
-
-    # Setup the TEST Postgresql database.
+    # Setup the TEST MySQL database.
     # Note: Safe defaults for local/CI testing only
     test_db_user: str = "test_user"
     test_db_password: SecretStr = SecretStr("test_password_local_only")
     test_db_address: str = "localhost"
-    test_db_port: str = "5432"
-    test_db_name: str = "api-template-test"
+    test_db_port: str = "3306"
+    test_db_name: str = "api_template_test"
 
     # JWT secret Key - CRITICAL SECURITY SETTING
     # Generate with: openssl rand -hex 32

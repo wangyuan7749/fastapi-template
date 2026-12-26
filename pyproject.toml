@@ -12,7 +12,6 @@ dependencies = [
   "alembic>=1.19.1",
   "anyio>=4.14.2",
   "async-timeout==5.0.1 ; python_version < '3.12'",
-  "asyncpg>=0.31.0",
   "click>=8.4.2",
   "email-validator>=2.3.0",
   "fastapi[standard]>=0.141.1",
@@ -37,6 +36,7 @@ dependencies = [
   "fastapi-cache2[redis]>=0.2.2",
   "slowapi>=0.1.10",
   "starlette>=1.6.0",
+  "aiomysql>=0.3.2",
 ]
 
 [project.scripts]
@@ -82,10 +82,9 @@ dev = [
   "pymdown-extensions>=11.0.1",
   "pygments>=2.21.0",
   "types-passlib>=1.7.7.20260211",
-  "asyncpg-stubs>=0.31.3",
   "github-changelog-md>=0.9.9",
   "mkdocstrings[python]>=1.0.6",
-  "mkdocs-swagger-ui-tag",
+  "mkdocs-swagger-ui-tag>=0.8.1",
   "ty>=0.0.74",
   "prek>=0.4.14",
   "types-redis>=4.6.0.20241004",
@@ -93,10 +92,6 @@ dev = [
   "types-markdown>=3.10.2.20260712",
   "zizmor==1.29.0",                                   # Keep in sync with .github/workflows/zizmor.yml.
 ]
-
-[tool.uv.sources]
-mkdocs-swagger-ui-tag = { git = "https://github.com/seapagan/mkdocs-swagger-ui-tag", rev = "fad9a8940bb7544aec63c378319f57b9a443fbaa" }
-
 
 [tool.poe.tasks]
 # setup PoeThePoet tasks
@@ -246,7 +241,7 @@ addopts = [
   "-m",
   "not rewrite",  # mark tests 'rewrite' that need work, and they wont be run
   "-n",
-  "logical",
+  "4", # MySQL 的 DDL 需要全局元数据锁，worker 越多排队越久反而更慢
   "--cov",
   "--cov-report",
   "term-missing",

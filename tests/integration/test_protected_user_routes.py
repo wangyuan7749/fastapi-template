@@ -1,6 +1,6 @@
 """Integration tests for user routes."""
 
-import datetime
+import datetime as dt
 
 import jwt
 import pytest
@@ -109,8 +109,8 @@ class TestProtectedUserRoutes:
         token = jwt.encode(
             {
                 "sub": test_user.id,
-                "exp": datetime.datetime.now(tz=datetime.timezone.utc)
-                + datetime.timedelta(minutes=10),
+                "exp": dt.datetime.now(tz=dt.timezone.utc)
+                + dt.timedelta(minutes=10),
             },
             unwrap_secret(get_settings().secret_key),
             algorithm="HS256",

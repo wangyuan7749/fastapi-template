@@ -1,6 +1,6 @@
 """Integration tests for password recovery endpoints."""
 
-import datetime
+import datetime as dt
 from urllib.parse import quote
 
 import pytest
@@ -141,11 +141,11 @@ class TestPasswordRecovery:
         await test_db.commit()
 
         # Mock datetime to make token expired
-        past_time = datetime.datetime.now(
-            tz=datetime.timezone.utc
-        ) - datetime.timedelta(hours=1)
+        past_time = dt.datetime.now(
+            tz=dt.timezone.utc
+        ) - dt.timedelta(hours=1)
         mocker.patch(
-            "app.managers.auth.datetime.datetime"
+            "app.managers.auth.dt.datetime"
         ).now.return_value = past_time
 
         # Generate expired token
@@ -378,11 +378,11 @@ class TestPasswordRecovery:
         await test_db.commit()
 
         # Mock datetime to make token expired
-        past_time = datetime.datetime.now(
-            tz=datetime.timezone.utc
-        ) - datetime.timedelta(hours=1)
+        past_time = dt.datetime.now(
+            tz=dt.timezone.utc
+        ) - dt.timedelta(hours=1)
         mocker.patch(
-            "app.managers.auth.datetime.datetime"
+            "app.managers.auth.dt.datetime"
         ).now.return_value = past_time
 
         # Generate expired token

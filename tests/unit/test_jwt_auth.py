@@ -1,6 +1,6 @@
 """Test the JWT authentication in the auth_manager module."""
 
-import datetime
+import datetime as dt
 
 import jwt
 import pytest
@@ -89,8 +89,8 @@ class TestJWTAuth:
         token = jwt.encode(
             {
                 "sub": 1,
-                "exp": datetime.datetime.now(tz=datetime.timezone.utc)
-                + datetime.timedelta(minutes=10),
+                "exp": dt.datetime.now(tz=dt.timezone.utc)
+                + dt.timedelta(minutes=10),
             },
             unwrap_secret(get_settings().secret_key),
             algorithm="HS256",
@@ -115,8 +115,8 @@ class TestJWTAuth:
         token = jwt.encode(
             {
                 "typ": "access",
-                "exp": datetime.datetime.now(tz=datetime.timezone.utc)
-                + datetime.timedelta(minutes=10),
+                "exp": dt.datetime.now(tz=dt.timezone.utc)
+                + dt.timedelta(minutes=10),
             },
             unwrap_secret(get_settings().secret_key),
             algorithm="HS256",
@@ -146,8 +146,8 @@ class TestJWTAuth:
             {
                 "typ": "access",
                 "sub": str(user.id),  # String instead of int
-                "exp": datetime.datetime.now(tz=datetime.timezone.utc)
-                + datetime.timedelta(minutes=10),
+                "exp": dt.datetime.now(tz=dt.timezone.utc)
+                + dt.timedelta(minutes=10),
             },
             unwrap_secret(get_settings().secret_key),
             algorithm="HS256",
@@ -174,8 +174,8 @@ class TestJWTAuth:
             {
                 "typ": "access",
                 "sub": 1,
-                "exp": datetime.datetime.now(tz=datetime.timezone.utc)
-                + datetime.timedelta(minutes=10),
+                "exp": dt.datetime.now(tz=dt.timezone.utc)
+                + dt.timedelta(minutes=10),
             },
             "wrong_secret_key",
             algorithm="HS256",
@@ -255,7 +255,7 @@ class TestJWTAuth:
         """Test with an expired token."""
         expired_token = get_token(
             sub=1,
-            exp=datetime.datetime.now(tz=datetime.timezone.utc).timestamp() - 1,
+            exp=dt.datetime.now(tz=dt.timezone.utc).timestamp() - 1,
             typ="verify",
         )
 

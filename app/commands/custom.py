@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-import datetime
+import datetime as dt
 import sys
 from typing import Any, Literal
 
@@ -39,7 +39,7 @@ def init() -> None:
         "author": "Grant Ramsay (seapagan)",
         "website": "https://www.gnramsay.com",
         "email": "seapagan@gmail.com",
-        "this_year": datetime.datetime.now(tz=datetime.timezone.utc)
+        "this_year": dt.datetime.now(tz=dt.timezone.utc)
         .date()
         .today()
         .year,
@@ -163,7 +163,7 @@ def metadata() -> None:
     data = get_data()
 
     data["this_year"] = (
-        datetime.datetime.now(tz=datetime.timezone.utc).today().year
+        dt.datetime.now(tz=dt.timezone.utc).today().year
     )
 
     rprint("\nYou have entered the following data:")

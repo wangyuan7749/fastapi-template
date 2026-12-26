@@ -1,6 +1,6 @@
 """Define the Autorization Manager."""
 
-import datetime
+import datetime as dt
 import secrets
 
 import jwt
@@ -60,8 +60,8 @@ class AuthManager:
             payload = {
                 "sub": user.id,
                 "typ": "access",
-                "exp": datetime.datetime.now(tz=datetime.timezone.utc)
-                + datetime.timedelta(
+                "exp": dt.datetime.now(tz=dt.timezone.utc)
+                + dt.timedelta(
                     minutes=get_settings().access_token_expire_minutes
                 ),
             }
@@ -91,8 +91,8 @@ class AuthManager:
         try:
             payload = {
                 "sub": user.id,
-                "exp": datetime.datetime.now(tz=datetime.timezone.utc)
-                + datetime.timedelta(minutes=REFRESH_TOKEN_EXPIRE_MINUTES),
+                "exp": dt.datetime.now(tz=dt.timezone.utc)
+                + dt.timedelta(minutes=REFRESH_TOKEN_EXPIRE_MINUTES),
                 "typ": "refresh",
             }
             token = jwt.encode(
@@ -122,8 +122,8 @@ class AuthManager:
         try:
             payload = {
                 "sub": user.id,
-                "exp": datetime.datetime.now(tz=datetime.timezone.utc)
-                + datetime.timedelta(minutes=VERIFY_TOKEN_EXPIRE_MINUTES),
+                "exp": dt.datetime.now(tz=dt.timezone.utc)
+                + dt.timedelta(minutes=VERIFY_TOKEN_EXPIRE_MINUTES),
                 "typ": "verify",
             }
             token = jwt.encode(
@@ -155,8 +155,8 @@ class AuthManager:
         try:
             payload = {
                 "sub": user.id,
-                "exp": datetime.datetime.now(tz=datetime.timezone.utc)
-                + datetime.timedelta(minutes=RESET_TOKEN_EXPIRE_MINUTES),
+                "exp": dt.datetime.now(tz=dt.timezone.utc)
+                + dt.timedelta(minutes=RESET_TOKEN_EXPIRE_MINUTES),
                 "typ": "reset",
             }
             token = jwt.encode(

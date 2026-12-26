@@ -75,7 +75,10 @@ def pytest_configure(config: pytest.Config) -> None:
 
 async def _ensure_test_database() -> None:
     """Create the current worker's test database if it is missing."""
-    url = make_url(get_database_url(use_test_db=True)).set(database=None)
+    # URL.set(database=None) is a no-op ("keep the current value"), so the
+    # connection would target the test database itself and fail with 1049
+    # when it does not exist yet. An empty string drops the database part.
+    url = make_url(get_database_url(use_test_db=True)).set(database="")
     engine = create_async_engine(
         url.render_as_string(hide_password=False),
         echo=False,

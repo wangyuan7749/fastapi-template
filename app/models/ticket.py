@@ -71,11 +71,13 @@ class Ticket(Base):
 
     # Relationships
     customer = relationship(
-        "Customer", back_populates="customer_tickets",
+        "Customer",
+        back_populates="customer_tickets",
         overlaps="device_tickets,device",
     )
     device = relationship(
-        "Device", back_populates="device_tickets",
+        "Device",
+        back_populates="device_tickets",
         overlaps="customer,customer_tickets",
     )
     sla_policy = relationship("SlaPolicy")

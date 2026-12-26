@@ -46,9 +46,7 @@ class TestTicketRelationships:
     """Test the relationship chain of the ticket domain models."""
 
     @pytest.mark.asyncio
-    async def test_full_relationship_chain(
-        self, test_db: AsyncSession
-    ) -> None:
+    async def test_full_relationship_chain(self, test_db: AsyncSession) -> None:
         """Test that related models persist and map FKs on flush."""
         customer = make_customer("Acme", "acme@ticket.test")
         device = make_device(customer, "SN-CHAIN-1")
@@ -259,9 +257,7 @@ class TestTicketEnumValues:
         assert policy.priority == priority
 
     @pytest.mark.asyncio
-    async def test_ticket_server_defaults(
-        self, test_db: AsyncSession
-    ) -> None:
+    async def test_ticket_server_defaults(self, test_db: AsyncSession) -> None:
         """Test that status and priority server defaults are applied."""
         customer = make_customer("Acme", "acme-defaults@ticket.test")
         device = make_device(customer, "SN-DEFAULTS-1")

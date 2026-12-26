@@ -19,7 +19,8 @@ class Customer(Base):
     # Relationships
     devices = relationship("Device", back_populates="customer")
     customer_tickets = relationship(
-        "Ticket", back_populates="customer",
+        "Ticket",
+        back_populates="customer",
         overlaps="device,device_tickets",
     )
 

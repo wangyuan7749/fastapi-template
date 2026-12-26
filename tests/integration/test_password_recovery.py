@@ -141,9 +141,7 @@ class TestPasswordRecovery:
         await test_db.commit()
 
         # Mock datetime to make token expired
-        past_time = dt.datetime.now(
-            tz=dt.timezone.utc
-        ) - dt.timedelta(hours=1)
+        past_time = dt.datetime.now(tz=dt.timezone.utc) - dt.timedelta(hours=1)
         mocker.patch(
             "app.managers.auth.dt.datetime"
         ).now.return_value = past_time
@@ -378,9 +376,7 @@ class TestPasswordRecovery:
         await test_db.commit()
 
         # Mock datetime to make token expired
-        past_time = dt.datetime.now(
-            tz=dt.timezone.utc
-        ) - dt.timedelta(hours=1)
+        past_time = dt.datetime.now(tz=dt.timezone.utc) - dt.timedelta(hours=1)
         mocker.patch(
             "app.managers.auth.dt.datetime"
         ).now.return_value = past_time

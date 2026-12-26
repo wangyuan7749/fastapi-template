@@ -39,10 +39,7 @@ def init() -> None:
         "author": "Grant Ramsay (seapagan)",
         "website": "https://www.gnramsay.com",
         "email": "seapagan@gmail.com",
-        "this_year": dt.datetime.now(tz=dt.timezone.utc)
-        .date()
-        .today()
-        .year,
+        "this_year": dt.datetime.now(tz=dt.timezone.utc).date().today().year,
     }
 
     out = Template(TEMPLATE).render(data)
@@ -162,9 +159,7 @@ def metadata() -> None:
     """
     data = get_data()
 
-    data["this_year"] = (
-        dt.datetime.now(tz=dt.timezone.utc).today().year
-    )
+    data["this_year"] = dt.datetime.now(tz=dt.timezone.utc).today().year
 
     rprint("\nYou have entered the following data:")
     rprint(f"[green]Title       : [/green]{data['title']}")
